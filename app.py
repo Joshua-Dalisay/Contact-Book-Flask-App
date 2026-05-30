@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 app = Flask(__name__)
 
+
 with open("config.json") as f:
     params = json.load(f)["params"]
 
@@ -62,6 +63,10 @@ class Book1(db.Model):
     color = db.Column(db.String(30), unique=False, nullable=False)
     date = db.Column(db.String(20), unique=True, nullable=True)
 
+from contact_api import contact_api, init_api
+app.register_blueprint(contact_api)
+init_api(db, Book1)
+
 
 class User(db.Model):
     sno = db.Column(db.Integer, primary_key=True)
@@ -73,8 +78,9 @@ class User(db.Model):
     date = db.Column(db.Date, unique=True, nullable=True)
 
 # Create the tables
-db.create_all()
-db.session.commit()
+with app.app_context():
+    db.create_all()
+    db.session.commit()
 
 
 @app.route("/")

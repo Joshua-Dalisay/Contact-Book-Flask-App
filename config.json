@@ -1,10 +1,9 @@
 {
-    "params":{
-        "app_name":"Contacts Book",
-        "local_server":true,
-        "local_server_uri":"mysql://root:@localhost/contacts-book",
-        "pd_uri":"mysql://root:@localhost/contacts-book",
-        "GMAIL_USER":"rfautomaticmailbot@gmail.com",
-        "GMAIL_PASSWORD":"automatebotoffahad"
-    }
+  "params": {
+    "local_server": true,
+    "local_server_uri": "sqlite:///contacts.db",
+    "pd_uri": "",
+    "GMAIL_USER": "",
+    "GMAIL_PASSWORD": ""
+  }
 }
